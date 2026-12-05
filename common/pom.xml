@@ -6,11 +6,11 @@
 
     <groupId>org.hikit</groupId>
     <artifactId>common</artifactId>
-    <version>1.2</version>
+    <version>1.2.1-SNAPSHOT</version>
 
     <properties>
         <kotlin.version>1.6.0</kotlin.version>
-        <spring-context.version>5.3.39</spring-context.version>
+        <spring-context.version>5.3.18</spring-context.version>
         <mongodb-driver-sync.version>4.8.2</mongodb-driver-sync.version>
         <mongo-java-driver.version>3.12.8</mongo-java-driver.version>
         <mongo-java-driver.version>3.12.8</mongo-java-driver.version>
