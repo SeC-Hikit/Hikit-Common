@@ -5,7 +5,7 @@ import io.mockk.mockkClass
 import org.junit.Assert.*
 import org.junit.Test
 
-class TrailsStatsCalculatorTest {
+class TrailsStatsCalculatorLegacyTest {
 
     @Test
     fun `calculate time distance between four points on same elevation`(){
@@ -30,7 +30,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint4.latitude } returns 44.49298
         every { mockPoint4.longitude } returns 11.30439
 
-        TrailsStatsCalculator()
+        TrailsStatsCalculatorLegacy()
             .calculateEta(listOf(mockPoint1, mockPoint2, mockPoint3, mockPoint4))
     }
 
@@ -43,7 +43,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns 0.0
 
         assertEquals(0.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -57,7 +57,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns -1.0
 
         assertEquals(0.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -71,7 +71,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns 10.0
 
         assertEquals(10.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -87,7 +87,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint3.altitude } returns 22.0
 
         assertEquals(22.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(
                     listOf(mockPoint1, mockPoint2, mockPoint3)), 0.0
         )
@@ -107,7 +107,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint4.altitude } returns 10.0
 
         assertEquals(15.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(
                     listOf(mockPoint1, mockPoint2, mockPoint3, mockPoint4)), 0.0
         )
@@ -131,7 +131,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint6.altitude } returns -120.0
 
         assertEquals(120.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotRise(
                     listOf(mockPoint1, mockPoint2, mockPoint3, mockPoint4, mockPoint5, mockPoint6)), 0.0
         )
@@ -147,7 +147,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns 0.0
 
         assertEquals(0.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotFall(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -161,7 +161,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns 1.0
 
         assertEquals(0.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotFall(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -175,7 +175,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.altitude } returns -10.0
 
         assertEquals(10.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotFall(listOf(mockPoint1, mockPoint2)), 0.0
         )
     }
@@ -191,7 +191,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint3.altitude } returns -22.0
 
         assertEquals(22.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotFall(
                     listOf(mockPoint1, mockPoint2, mockPoint3)), 0.0
         )
@@ -211,7 +211,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint4.altitude } returns -10.0
 
         assertEquals(15.0,
-            TrailsStatsCalculator()
+            TrailsStatsCalculatorLegacy()
                 .calculateTotFall(
                     listOf(mockPoint1, mockPoint2, mockPoint3, mockPoint4)), 0.0
         )
@@ -232,7 +232,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.longitude } returns 11.318903
 
         assertEquals(0,
-            TrailsStatsCalculator().calculateLengthFromTo(
+            TrailsStatsCalculatorLegacy().calculateLengthFromTo(
                 listOf(mockPoint1, mockPoint2), mockPoint1))
     }
 
@@ -252,7 +252,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint2.longitude } returns 11.318903
 
         assertEquals(495,
-            TrailsStatsCalculator().calculateLengthFromTo(
+            TrailsStatsCalculatorLegacy().calculateLengthFromTo(
                 listOf(mockPoint1, mockPoint2), mockPoint2))
     }
 
@@ -276,7 +276,7 @@ class TrailsStatsCalculatorTest {
         every { mockPoint3.longitude } returns 11.313611
 
         assertEquals(926,
-            TrailsStatsCalculator().calculateLengthFromTo(
+            TrailsStatsCalculatorLegacy().calculateLengthFromTo(
                 listOf(mockPoint1, mockPoint2, mockPoint3), mockPoint3))
     }
 

@@ -6,7 +6,7 @@ import kotlin.math.exp
 import kotlin.math.roundToInt
 
 @Component
-class TrailsStatsCalculator {
+class TrailsStatsCalculatorLegacy {
 
     companion object {
         private const val AVERAGE_SPEED_ON_FLAT_TERRAIN = 3.5
